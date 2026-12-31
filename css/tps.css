@@ -1,10 +1,17 @@
   
 header {
-  background-image: url("../img/test.jpg");
+  background-image: url("../img/tudo-pelo-social-fachada-dia.jpg");
   background-size: 100%;
-  opacity: 0.7;
+  opacity: 1; /* hotfix: keep hero vivid (was 0.7, which washed light photos toward white) */
   background-repeat: no-repeat;
   font-style: 'Lato'
+}
+
+/* Hotfix 2026-12-31: use native 1419x941 crop on wide screens (no upscaling). */
+@media (min-width: 1400px) {
+  header {
+    background-image: url("../img/tudo-pelo-social-fachada-dia-wide.jpg");
+  }
 }
 
 .odd {
@@ -111,11 +118,82 @@ h1 {
   color: #fff !important;
 }
 .cta-tel-navbar:hover, .cta-tel-navbar:focus {
-  background-color: #f0ad4e !important;
+  background-color: #7d500c !important;
 }
 .cta-rota {
   margin-top: 3em;
 }
 .tps-lista, .tps-lista li{
   list-style-type: none;
+}
+
+/* Hotfix 2026-12-31: WCAG AA contrast and non-color link cues (see HOTFIX-REPORT.md) */
+.bg-info {
+  color: #111;
+}
+.bg-info a,
+.alert-success a {
+  color: #062a4a;
+  text-decoration: underline;
+}
+.alert-danger {
+  color: #4a0d0c;
+}
+.alert-success {
+  color: #0a2f0e;
+}
+.btn-warning,
+.btn-warning:hover,
+.btn-warning:focus,
+.btn-warning:active,
+.btn-warning.active {
+  background-color: #9a640f;
+  background-image: none;
+  border-color: #7d500c;
+  color: #fff;
+}
+.btn-warning:hover,
+.btn-warning:focus,
+.btn-warning:active,
+.btn-warning.active {
+  background-color: #7d500c;
+}
+.btn-success,
+.btn-success:hover,
+.btn-success:focus,
+.btn-success:active,
+.btn-success.active {
+  background-color: #2e6b30;
+  background-image: none;
+  border-color: #245326;
+  color: #fff;
+}
+.btn-success:hover,
+.btn-success:focus,
+.btn-success:active,
+.btn-success.active {
+  background-color: #24602a;
+}
+blockquote footer,
+blockquote cite {
+  color: #595959;
+}
+.footer-down .text-muted {
+  color: #ddd;
+}
+.footer-down a {
+  text-decoration: underline;
+}
+
+/* Hotfix 2026-12-31: single-column menu on phone widths.
+   Legacy col-xs-6 keeps 50% width at every viewport; override only below
+   Bootstrap's xs/sm boundary so desktop stays two-column. */
+@media (max-width: 767px) {
+  .container-tps-cardapio .col-xs-6 {
+    float: none;
+    width: 100%;
+  }
+  .container-tps-cardapio .row > .col-xs-6 + .col-xs-6 {
+    margin-top: 1.5em;
+  }
 }
